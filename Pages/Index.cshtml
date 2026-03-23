@@ -1,0 +1,52 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<div class="container">
+    <h1 class="page-title">Профиль пользователя</h1>
+
+    @if (Model.CurrentUser != null)
+    {
+        <div class="user-card">
+            <div class="user-header">
+                <div class="user-avatar">
+                    @Model.CurrentUser.Name[0]@Model.CurrentUser.Surname?[0]
+                </div>
+                <div class="user-main-info">
+                    <h2>@Model.CurrentUser.Name @Model.CurrentUser.Surname</h2>
+                </div>
+            </div>
+
+            <div class="user-body">
+                <div class="info-item">
+                    <span class="label">Возраст:</span>
+                    <span class="value">@Model.CurrentUser.Age лет</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Email:</span>
+                    <span class="value">@Model.CurrentUser.Email</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Телефон:</span>
+                    <span class="value">+@Model.CurrentUser.PhoneNumber</span>
+                </div>
+                <div class="info-bio">
+                    <span class="label">О себе:</span>
+                    <p>@Model.CurrentUser.ShortBio</p>
+                </div>
+            </div>
+            
+            <div class="user-footer">
+                <button class="btn-contact">Написать сообщение</button>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="alert">
+            <p>Пользователь не найден или загружается...</p>
+        </div>
+    }
+</div>
